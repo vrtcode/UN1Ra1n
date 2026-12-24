@@ -1,0 +1,1316 @@
+{
+  "patchCount": 145,
+  "patchedKernelSHA256": "a1dfd9633276117b8d2b9d034c370c4503112ac2786ec5f9010b5a56ee24078c",
+  "patches": [
+    {
+      "evidence": "manual-relocation-reviewed",
+      "group": "sandbox",
+      "id": "kernel.sandbox.vnode-check-exec.target",
+      "offset": 14786296,
+      "original": "68e4f802",
+      "referenceOffset": 14541224,
+      "replacement": "bc3df802"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.return",
+      "group": "sandbox",
+      "id": "kernel.sandbox.file-check-mmap.result",
+      "offset": 49823164,
+      "original": "7f2303d5",
+      "referenceOffset": 48641596,
+      "replacement": "000080d2"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.return",
+      "group": "sandbox",
+      "id": "kernel.sandbox.file-check-mmap.return",
+      "offset": 49823168,
+      "original": "ffc307d1",
+      "referenceOffset": 48641600,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.return",
+      "group": "sandbox",
+      "id": "kernel.sandbox.mount-check-mount.result",
+      "offset": 49820044,
+      "original": "7f2303d5",
+      "referenceOffset": 48638476,
+      "replacement": "000080d2"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.return",
+      "group": "sandbox",
+      "id": "kernel.sandbox.mount-check-mount.return",
+      "offset": 49820048,
+      "original": "ff8307d1",
+      "referenceOffset": 48638480,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.return",
+      "group": "sandbox",
+      "id": "kernel.sandbox.mount-check-remount.result",
+      "offset": 49819784,
+      "original": "7f2303d5",
+      "referenceOffset": 48638216,
+      "replacement": "000080d2"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.return",
+      "group": "sandbox",
+      "id": "kernel.sandbox.mount-check-remount.return",
+      "offset": 49819788,
+      "original": "ffc307d1",
+      "referenceOffset": 48638220,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "sandbox",
+      "id": "kernel.sandbox.mount-check-unmount.result",
+      "offset": 49819556,
+      "original": "7f2303d5",
+      "referenceOffset": 48637988,
+      "replacement": "000080d2"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "sandbox",
+      "id": "kernel.sandbox.mount-check-unmount.return",
+      "offset": 49819560,
+      "original": "ffc307d1",
+      "referenceOffset": 48637992,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.result",
+      "group": "sandbox",
+      "id": "kernel.sandbox.vnode-check-rename.result",
+      "offset": 49799832,
+      "original": "7f2303d5",
+      "referenceOffset": 48618264,
+      "replacement": "000080d2"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.result",
+      "group": "sandbox",
+      "id": "kernel.sandbox.vnode-check-rename.return",
+      "offset": 49799836,
+      "original": "e923b96d",
+      "referenceOffset": 48618268,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.sepmanagermatchedthreadcallhandler.result",
+      "offset": 36904116,
+      "original": "7f2303d5",
+      "referenceOffset": 35750548,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.sepmanagermatchedthreadcallhandler.return",
+      "offset": 36904120,
+      "original": "ff0301d1",
+      "referenceOffset": 35750552,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.callplatformfunction.result",
+      "offset": 36905408,
+      "original": "7f2303d5",
+      "referenceOffset": 35751840,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.callplatformfunction.return",
+      "offset": 36905412,
+      "original": "ff8301d1",
+      "referenceOffset": 35751844,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.cmdcontextv2.result",
+      "offset": 36905912,
+      "original": "7f2303d5",
+      "referenceOffset": 35752344,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.cmdcontextv2.return",
+      "offset": 36905916,
+      "original": "ffc301d1",
+      "referenceOffset": 35752348,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.cmdcontextv3.result",
+      "offset": 36906164,
+      "original": "7f2303d5",
+      "referenceOffset": 35752596,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.cmdcontextv3.return",
+      "offset": 36906168,
+      "original": "ffc301d1",
+      "referenceOffset": 35752600,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.cmdcontextv3.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performcommandgated.result",
+      "offset": 36906708,
+      "original": "7f2303d5",
+      "referenceOffset": 35753140,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.cmdcontextv3.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performcommandgated.return",
+      "offset": 36906712,
+      "original": "ff4303d1",
+      "referenceOffset": 35753144,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.performkernelcontrol.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performkernelcontrol.result",
+      "offset": 36909476,
+      "original": "7f2303d5",
+      "referenceOffset": 35755908,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performkernelcontrol.return",
+      "offset": 36909480,
+      "original": "ff4302d1",
+      "referenceOffset": 35755912,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performcommand.result",
+      "offset": 36910456,
+      "original": "7f2303d5",
+      "referenceOffset": 35756888,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performcommand.return",
+      "offset": 36910460,
+      "original": "ffc302d1",
+      "referenceOffset": 35756892,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.processscrdresponsepayload.result",
+      "offset": 36911032,
+      "original": "7f2303d5",
+      "referenceOffset": 35757464,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.processscrdresponsepayload.return",
+      "offset": 36911036,
+      "original": "ff8301d1",
+      "referenceOffset": 35757468,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.scheduledblclickdeferredack.result",
+      "offset": 36911724,
+      "original": "7f2303d5",
+      "referenceOffset": 35758156,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.scheduledblclickdeferredack.return",
+      "offset": 36911728,
+      "original": "ff4301d1",
+      "referenceOffset": 35758160,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.scheduledblclickdeferredack.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performscrdinitialization.result",
+      "offset": 36912060,
+      "original": "7f2303d5",
+      "referenceOffset": 35758492,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.scheduledblclickdeferredack.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performscrdinitialization.return",
+      "offset": 36912064,
+      "original": "ff8301d1",
+      "referenceOffset": 35758496,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.sendsepcommand.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.sendsepcommand.result",
+      "offset": 36912600,
+      "original": "7f2303d5",
+      "referenceOffset": 35759032,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.sendsepcommand.return",
+      "offset": 36912604,
+      "original": "ff8304d1",
+      "referenceOffset": 35759036,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.setpropertiesgated.result",
+      "offset": 36915152,
+      "original": "7f2303d5",
+      "referenceOffset": 35761584,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.setpropertiesgated.return",
+      "offset": 36915156,
+      "original": "ff0302d1",
+      "referenceOffset": 35761588,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performdoubleclickquerygated.result",
+      "offset": 36916360,
+      "original": "7f2303d5",
+      "referenceOffset": 35762792,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performdoubleclickquerygated.return",
+      "offset": 36916364,
+      "original": "ff4301d1",
+      "referenceOffset": 35762796,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.performdoubleclickquerygated.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performlogginglevelquerygated.result",
+      "offset": 36916604,
+      "original": "c10000b4",
+      "referenceOffset": 35763036,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.performdoubleclickquerygated.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.performlogginglevelquerygated.return",
+      "offset": 36916608,
+      "original": "00008052",
+      "referenceOffset": 35763040,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.lockitem.result",
+      "offset": 36917084,
+      "original": "7f2303d5",
+      "referenceOffset": 35763516,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.lockitem.return",
+      "offset": 36917088,
+      "original": "ffc301d1",
+      "referenceOffset": 35763520,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.unlockitem.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.unlockitem.result",
+      "offset": 36917680,
+      "original": "7f2303d5",
+      "referenceOffset": 35764112,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.unlockitem.return",
+      "offset": 36917684,
+      "original": "ff8301d1",
+      "referenceOffset": 35764116,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.readfromsepbuffer.result",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.handlesepmessage.result",
+      "offset": 36918988,
+      "original": "7f2303d5",
+      "referenceOffset": 35765420,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.readfromsepbuffer.result",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.handlesepmessage.return",
+      "offset": 36918992,
+      "original": "ff0302d1",
+      "referenceOffset": 35765424,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.readfromsepbuffer.result",
+      "offset": 36919784,
+      "original": "7f2303d5",
+      "referenceOffset": 35766216,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.readfromsepbuffer.return",
+      "offset": 36919788,
+      "original": "ff8301d1",
+      "referenceOffset": 35766220,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.writetosepbuffer.result",
+      "offset": 36920160,
+      "original": "7f2303d5",
+      "referenceOffset": 35766592,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.writetosepbuffer.return",
+      "offset": 36920164,
+      "original": "ff4302d1",
+      "referenceOffset": 35766596,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.sendsepmessage.result",
+      "offset": 36921128,
+      "original": "7f2303d5",
+      "referenceOffset": 35767560,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.sendsepmessage.return",
+      "offset": 36921132,
+      "original": "ff0302d1",
+      "referenceOffset": 35767564,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.clearsepbuffer.result",
+      "offset": 36921740,
+      "original": "7f2303d5",
+      "referenceOffset": 35768172,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.clearsepbuffer.return",
+      "offset": 36921744,
+      "original": "ff4301d1",
+      "referenceOffset": 35768176,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.clearsepbuffer.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.getsependpoint.result",
+      "offset": 36922212,
+      "original": "7f2303d5",
+      "referenceOffset": 35768644,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.clearsepbuffer.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.getsependpoint.return",
+      "offset": 36922216,
+      "original": "ff4302d1",
+      "referenceOffset": 35768648,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.sepmanagermatchedgated.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.poweroffactiongated.result",
+      "offset": 36925748,
+      "original": "7f2303d5",
+      "referenceOffset": 35772180,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.sepmanagermatchedgated.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.poweroffactiongated.return",
+      "offset": 36925752,
+      "original": "ff0302d1",
+      "referenceOffset": 35772184,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.credential-manager.sepmanagermatchedgated.return",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.sepmanagermatchedgated.result",
+      "offset": 36926504,
+      "original": "7f2303d5",
+      "referenceOffset": 35772936,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.sepmanagermatchedgated.return",
+      "offset": 36926508,
+      "original": "ff0302d1",
+      "referenceOffset": 35772940,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.setpowerstategated.result",
+      "offset": 36974544,
+      "original": "7f2303d5",
+      "referenceOffset": 35820976,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "credential-manager",
+      "id": "kernel.credential-manager.setpowerstategated.return",
+      "offset": 36974548,
+      "original": "ffc301d1",
+      "referenceOffset": 35820980,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.sep.panic-check.result",
+      "offset": 37389120,
+      "original": "7f2303d5",
+      "referenceOffset": 36235552,
+      "replacement": "000080d2"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.sep.panic-check.return",
+      "offset": 37389124,
+      "original": "f44fbea9",
+      "referenceOffset": 36235556,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.sep.did-timeout.result",
+      "offset": 37375196,
+      "original": "7f2303d5",
+      "referenceOffset": 36221628,
+      "replacement": "000080d2"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.sep.did-timeout.return",
+      "offset": 37375200,
+      "original": "fd7bbfa9",
+      "referenceOffset": 36221632,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sep.did-timeout.return",
+      "group": "sep-aks",
+      "id": "kernel.sep.paging-off.result",
+      "offset": 37377612,
+      "original": "7f2303d5",
+      "referenceOffset": 36224044,
+      "replacement": "000080d2"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sep.did-timeout.return",
+      "group": "sep-aks",
+      "id": "kernel.sep.paging-off.return",
+      "offset": 37377616,
+      "original": "ff0305d1",
+      "referenceOffset": 36224048,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.sep.set-power-state.gate-1",
+      "offset": 37391640,
+      "original": "c01900b4",
+      "referenceOffset": 36238072,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.sep.notify-os-active.gate",
+      "offset": 37388496,
+      "original": "201300b4",
+      "referenceOffset": 36234928,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.sep.set-power-state.gate-2",
+      "offset": 37391696,
+      "original": "201800b4",
+      "referenceOffset": 36238128,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.aks.start-sep-call",
+      "group": "sep-aks",
+      "id": "kernel.sep.prng-reseed.gate",
+      "offset": 37040904,
+      "original": "a0040035",
+      "referenceOffset": 35887336,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "apfs",
+      "id": "kernel.apfs.is-valid-class.result",
+      "offset": 50357784,
+      "original": "7f2303d5",
+      "referenceOffset": 49176216,
+      "replacement": "20008052"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "apfs",
+      "id": "kernel.apfs.is-valid-class.return",
+      "offset": 50357788,
+      "original": "ff8301d1",
+      "referenceOffset": 49176220,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.external-method-gate",
+      "offset": 37053312,
+      "original": "7f2303d5",
+      "referenceOffset": 35899744,
+      "replacement": "f2470114"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector35.redirect",
+      "offset": 37064500,
+      "original": "1a008052",
+      "referenceOffset": 35910932,
+      "replacement": "ea65ff17"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.start-sep-call",
+      "offset": 37049920,
+      "original": "50d8ff97",
+      "referenceOffset": 35896352,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.01",
+      "offset": 37061144,
+      "original": "ff6300f9",
+      "referenceOffset": 35907576,
+      "replacement": "f40100b4"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.02",
+      "offset": 37061148,
+      "original": "ffb300b9",
+      "referenceOffset": 35907580,
+      "replacement": "881240f9"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.03",
+      "offset": 37061152,
+      "original": "ff3301b9",
+      "referenceOffset": 35907584,
+      "replacement": "a80100b4"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.04",
+      "offset": 37061156,
+      "original": "00e4006f",
+      "referenceOffset": 35907588,
+      "replacement": "882a40b9"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.05",
+      "offset": 37061160,
+      "original": "e08308ad",
+      "referenceOffset": 35907592,
+      "replacement": "1f050071"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.06",
+      "offset": 37061164,
+      "original": "e08307ad",
+      "referenceOffset": 35907596,
+      "replacement": "41010054"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.07",
+      "offset": 37061168,
+      "original": "e03b803d",
+      "referenceOffset": 35907600,
+      "replacement": "892640f9"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.08",
+      "offset": 37061172,
+      "original": "882a40b9",
+      "referenceOffset": 35907604,
+      "replacement": "090100b4"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.09",
+      "offset": 37061176,
+      "original": "1f050071",
+      "referenceOffset": 35907608,
+      "replacement": "885240b9"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.10",
+      "offset": 37061180,
+      "original": "81010354",
+      "referenceOffset": 35907612,
+      "replacement": "1f050071"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.11",
+      "offset": 37061184,
+      "original": "885240b9",
+      "referenceOffset": 35907616,
+      "replacement": "a1000054"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.12",
+      "offset": 37061188,
+      "original": "1f050071",
+      "referenceOffset": 35907620,
+      "replacement": "c80080d2"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.13",
+      "offset": 37061192,
+      "original": "21010354",
+      "referenceOffset": 35907624,
+      "replacement": "280100f9"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.14",
+      "offset": 37061196,
+      "original": "08008012",
+      "referenceOffset": 35907628,
+      "replacement": "13008052"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.15",
+      "offset": 37061200,
+      "original": "e8bf00b9",
+      "referenceOffset": 35907632,
+      "replacement": "07180014"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.16",
+      "offset": 37061204,
+      "original": "881240f9",
+      "referenceOffset": 35907636,
+      "replacement": "53588052"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.17",
+      "offset": 37061208,
+      "original": "020140b9",
+      "referenceOffset": 35907640,
+      "replacement": "1300bc72"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector7.18",
+      "offset": 37061212,
+      "original": "e3f30291",
+      "referenceOffset": 35907644,
+      "replacement": "04180014"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector17.redirect",
+      "offset": 37064508,
+      "original": "ff7300f9",
+      "referenceOffset": 35910940,
+      "replacement": "47070014"
+    },
+    {
+      "evidence": "manual-relocation-reviewed",
+      "group": "sep-aks",
+      "id": "kernel.aks.external-method-log",
+      "offset": 37092300,
+      "original": "12c6c597",
+      "referenceOffset": 35938732,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "amfi",
+      "id": "kernel.amfi.trust-cache.bti",
+      "offset": 35155072,
+      "original": "7f2303d5",
+      "referenceOffset": 34043008,
+      "replacement": "5f2403d5"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "amfi",
+      "id": "kernel.amfi.trust-cache.result",
+      "offset": 35155076,
+      "original": "ffc300d1",
+      "referenceOffset": 34043012,
+      "replacement": "200080d2"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "amfi",
+      "id": "kernel.amfi.trust-cache.output-check",
+      "offset": 35155080,
+      "original": "f44f01a9",
+      "referenceOffset": 34043016,
+      "replacement": "420000b4"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "amfi",
+      "id": "kernel.amfi.trust-cache.output-store",
+      "offset": 35155084,
+      "original": "fd7b02a9",
+      "referenceOffset": 34043020,
+      "replacement": "400000f9"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.amfi.trust-cache.output-store",
+      "group": "amfi",
+      "id": "kernel.amfi.trust-cache.return",
+      "offset": 35155088,
+      "original": "fd830091",
+      "referenceOffset": 34043024,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.amfi.trust-cache.output-store",
+      "group": "amfi",
+      "id": "kernel.amfi.launch-constraints.result",
+      "offset": 35173768,
+      "original": "7f2303d5",
+      "referenceOffset": 34061704,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.amfi.trust-cache.output-store",
+      "group": "amfi",
+      "id": "kernel.amfi.launch-constraints.return",
+      "offset": 35173772,
+      "original": "fc6fbaa9",
+      "referenceOffset": 34061708,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "manual-relocation-reviewed",
+      "group": "amfi",
+      "id": "kernel.amfi.developer-mode.result",
+      "offset": 20314780,
+      "original": "08b6ffb0",
+      "referenceOffset": 20069020,
+      "replacement": "20008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.persona.gid",
+      "group": "amfi",
+      "id": "kernel.amfi.developer-mode.return",
+      "offset": 20314784,
+      "original": "08b142f9",
+      "referenceOffset": 20069024,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "manual-relocation-reviewed",
+      "group": "amfi",
+      "id": "kernel.amfi.dyld-policy.1",
+      "offset": 35208276,
+      "original": "922fc797",
+      "referenceOffset": 34096212,
+      "replacement": "20008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.amfi.task-port.terminal-denial",
+      "group": "amfi",
+      "id": "kernel.amfi.dyld-policy.2",
+      "offset": 35208288,
+      "original": "9dddff97",
+      "referenceOffset": 34096224,
+      "replacement": "20008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.amfi.task-port.terminal-denial",
+      "group": "amfi",
+      "id": "kernel.amfi.post-validation",
+      "offset": 35205456,
+      "original": "1f080071",
+      "referenceOffset": 34093392,
+      "replacement": "1f00006b"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "amfi-task-port",
+      "id": "kernel.amfi.task-port.terminal-denial",
+      "offset": 35204272,
+      "original": "f1ffff17",
+      "referenceOffset": 34092208,
+      "replacement": "afffff17"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.result",
+      "group": "task-access",
+      "id": "kernel.task-access.sandbox-expose-task.bti",
+      "offset": 49819328,
+      "original": "7f2303d5",
+      "referenceOffset": 48637760,
+      "replacement": "5f2403d5"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.result",
+      "group": "task-access",
+      "id": "kernel.task-access.sandbox-expose-task.result",
+      "offset": 49819332,
+      "original": "ff8307d1",
+      "referenceOffset": 48637764,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.result",
+      "group": "task-access",
+      "id": "kernel.task-access.sandbox-expose-task.return",
+      "offset": 49819336,
+      "original": "fc6f1ca9",
+      "referenceOffset": 48637768,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.result",
+      "group": "task-access",
+      "id": "kernel.task-access.sandbox-get-task.bti",
+      "offset": 49818952,
+      "original": "7f2303d5",
+      "referenceOffset": 48637384,
+      "replacement": "5f2403d5"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.result",
+      "group": "task-access",
+      "id": "kernel.task-access.sandbox-get-task.result",
+      "offset": 49818956,
+      "original": "ffc307d1",
+      "referenceOffset": 48637388,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.result",
+      "group": "task-access",
+      "id": "kernel.task-access.sandbox-get-task.return",
+      "offset": 49818960,
+      "original": "fc6f1ca9",
+      "referenceOffset": 48637392,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.result",
+      "group": "task-access",
+      "id": "kernel.task-access.sandbox-debug.bti",
+      "offset": 49794068,
+      "original": "7f2303d5",
+      "referenceOffset": 48612500,
+      "replacement": "5f2403d5"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.result",
+      "group": "task-access",
+      "id": "kernel.task-access.sandbox-debug.result",
+      "offset": 49794072,
+      "original": "ffc307d1",
+      "referenceOffset": 48612504,
+      "replacement": "00008052"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.result",
+      "group": "task-access",
+      "id": "kernel.task-access.sandbox-debug.return",
+      "offset": 49794076,
+      "original": "fc6f1ca9",
+      "referenceOffset": 48612508,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "task-access",
+      "id": "kernel.task-access.control-out-trans",
+      "offset": 15311576,
+      "original": "1f0001eb",
+      "referenceOffset": 15065816,
+      "replacement": "ff031feb"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.task-access.control-out-trans",
+      "group": "task-access",
+      "id": "kernel.task-access.conversion.0",
+      "offset": 15311628,
+      "original": "1f0001eb",
+      "referenceOffset": 15065868,
+      "replacement": "ff031feb"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "task-access",
+      "id": "kernel.task-access.conversion.1",
+      "offset": 15319032,
+      "original": "bf0214eb",
+      "referenceOffset": 15073272,
+      "replacement": "ff031feb"
+    },
+    {
+      "evidence": "manual-relocation-reviewed",
+      "group": "debugger",
+      "id": "kernel.debugger.result",
+      "offset": 23007432,
+      "original": "08a4ff90",
+      "referenceOffset": 22761672,
+      "replacement": "200080d2"
+    },
+    {
+      "evidence": "manual-relocation-reviewed",
+      "group": "debugger",
+      "id": "kernel.debugger.return",
+      "offset": 23007436,
+      "original": "e00000b4",
+      "referenceOffset": 22761676,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.codesign.ppl-allow-invalid",
+      "group": "ppl",
+      "id": "kernel.ppl.loaded-trust-cache",
+      "offset": 23281648,
+      "original": "e0179f1a",
+      "referenceOffset": 23035888,
+      "replacement": "20008052"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "codesign-runtime",
+      "id": "kernel.codesign.ppl-allow-invalid",
+      "offset": 23334252,
+      "original": "7f0a0339",
+      "referenceOffset": 23088492,
+      "replacement": "680a0339"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "codesign-runtime",
+      "id": "kernel.codesign.vm-fault-cs-bypass",
+      "offset": 15998684,
+      "original": "d6001836",
+      "referenceOffset": 15752924,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "codesign-runtime",
+      "id": "kernel.codesign.vm-map-protect.keep-execute",
+      "offset": 16089620,
+      "original": "41010054",
+      "referenceOffset": 15843860,
+      "replacement": "0a000014"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "codesign-runtime",
+      "id": "kernel.codesign.vm-map-protect.bit9",
+      "offset": 16089684,
+      "original": "a8fb4f36",
+      "referenceOffset": 15843924,
+      "replacement": "ddffff17"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "codesign-runtime",
+      "id": "kernel.codesign.vm-map-remap.fixed-through-locate",
+      "offset": 16091628,
+      "original": "b5010037",
+      "referenceOffset": 15845868,
+      "replacement": "0d000014"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "codesign-runtime",
+      "id": "kernel.codesign.vm-map-remap.allow-lower-bound",
+      "offset": 16064688,
+      "original": "e8040054",
+      "referenceOffset": 15818928,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-8-byte-context",
+      "group": "panic",
+      "id": "kernel.panic.root-snapshot",
+      "offset": 50595936,
+      "original": "c80c2837",
+      "referenceOffset": 49414368,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.sandbox.mount-check-unmount.return",
+      "group": "panic",
+      "id": "kernel.panic.broken-root-seal",
+      "offset": 49963928,
+      "original": "60017037",
+      "referenceOffset": 48782360,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-32-byte-context",
+      "group": "panic",
+      "id": "kernel.panic.root-vnode-auth",
+      "offset": 19773252,
+      "original": "40130035",
+      "referenceOffset": 19527492,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "panic",
+      "id": "kernel.panic.unencrypted-data",
+      "offset": 50598012,
+      "original": "a8000037",
+      "referenceOffset": 49416444,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "persona",
+      "id": "kernel.persona.uid",
+      "offset": 19992812,
+      "original": "a8fdff34",
+      "referenceOffset": 19747052,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "persona",
+      "id": "kernel.persona.gid",
+      "offset": 19992820,
+      "original": "68fdff34",
+      "referenceOffset": 19747060,
+      "replacement": "1f2003d5"
+    },
+    {
+      "evidence": "unique-16-byte-context",
+      "group": "usb",
+      "id": "kernel.usb.restore-mode.result",
+      "offset": 43584672,
+      "original": "7f2303d5",
+      "referenceOffset": 42403104,
+      "replacement": "200080d2"
+    },
+    {
+      "evidence": "nearest-context-delta-from-kernel.usb.restore-mode.result",
+      "group": "usb",
+      "id": "kernel.usb.restore-mode.return",
+      "offset": 43584676,
+      "original": "ff4301d1",
+      "referenceOffset": 42403108,
+      "replacement": "c0035fd6"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "exception-port",
+      "id": "kernel.exception-port.behavior-enforcement",
+      "offset": 10300192,
+      "original": "01",
+      "referenceOffset": 10169120,
+      "replacement": "00"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "sep-aks",
+      "id": "kernel.aks.external-method-gate-body",
+      "offset": 37389128,
+      "original": "fd7b01a9fd430091f30300aa008440f9600000b42024009480000035fd7b41a9f44fc2a8ff0f5fd6",
+      "referenceOffset": 36235560,
+      "replacement": "7f2303d53f040071a301d7543f4000716801d7543f1c00712001d754000080d2ff2303d5c0035fd6"
+    },
+    {
+      "evidence": "manual-relocation-reviewed",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector35.full-state-code",
+      "offset": 36906716,
+      "original": "fc6f07a9fa6708a9f85f09a9f6570aa9f44f0ba9fd7b0ca9fd030391fb0304aaf50303aaf60302aafc0301aaf30300aaff6b00b9ff3300f9f99500d0288357391f79007188030054",
+      "referenceOffset": 35753148,
+      "replacement": "892e40f9c90100b48a3240f95f7502f163010054ab010010ac1380d26d1540382d1500388c0500f1a1ffff54a81380d2883200f91900805272a50014595880521900bc726fa50014"
+    },
+    {
+      "evidence": "manual-relocation-reviewed",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector35.full-state-data",
+      "offset": 36906788,
+      "original": "683242391f050071e1010054700240f9f10313aa31b4f9f2301ac1da113d80d21002118b080240f9e90310aae00313aa010080d2f10309aa9193e1f211093fd7030000146010ffd000001a91f6ef01a96810ffd0086d2b91e8f300a9e00300f96010ffd000882a91227bc6971c3b00b45b3c00b4900340f9f1031caa31b4f9f2301ac1da088e4df8e90310aae0031caa01008052f10309aa71b6fef211",
+      "referenceOffset": 35753220,
+      "replacement": "31819a30070c0262680201fa30070c026c7402010030070c02736202010030070c02737302010630080c0363787702010030080c036d756102010030080c0373617302010030080c0373666102010030080c0373677302010030080c03736c7302010330080c03736d7302010030090c047367706502010030090c047372636402010030180c0475756964041000000000000000000000000000000000"
+    },
+    {
+      "evidence": "manual-relocation-reviewed",
+      "group": "sep-aks",
+      "id": "kernel.aks.selector17.der-state",
+      "offset": 37071960,
+      "original": "885240b9595880521900bc72c8830035881240f9020140b9e3c30291e00316aae10318aa42ebff97f90300aac0820035e2b340b9e00240f9e4830391e5030391e10315aae3031aaa84c5ff97f90300aa60800035e07340f9e1c340b9a834c497c07f00b4e10314aaa9b6ff97f90300aafb030014",
+      "referenceOffset": 35918392,
+      "replacement": "892e40f9290200b48a3240f95f7900f1c30100540b0200106c3540a92c3500a96c0940f92c0900f96c1940b92c1900b96c3940792c390079c80380d2883200f91900805210040014595880521900bc720d040014311c30070c0262680201fa30070c02737302010430080c03736c730201030000"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "identity",
+      "id": "kernel.identity.release.1",
+      "offset": 257199,
+      "original": "2f52454c454153455f41524d36345f5438303230",
+      "referenceOffset": 257199,
+      "replacement": "2f504154434845445f41524d36345f5438303230"
+    },
+    {
+      "evidence": "unique-64-byte-context",
+      "group": "identity",
+      "id": "kernel.identity.release.2",
+      "offset": 257310,
+      "original": "2f52454c454153455f41524d36345f5438303230",
+      "referenceOffset": 257310,
+      "replacement": "2f504154434845445f41524d36345f5438303230"
+    }
+  ],
+  "profileID": "iphone11,2-d321ap-22H390",
+  "referenceKernelSHA256": "c047282abca0b38c4eb4d370355a274d7454ed392a1f1ef98e4b34081c5a2249",
+  "schema": 1,
+  "sourceKernelSHA256": "181893658858bf8a66d2bc60a54da70eb9f7324b1ddbd07295e178b0d9674782",
+  "status": "static-rebased; device boot and runtime untested"
+}
