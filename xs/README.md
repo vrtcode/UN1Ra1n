@@ -47,7 +47,12 @@ property, but its modified form has not been booted.
 `prepare_xs_boot.py` reads the stock XS IPSW, checks its exact BuildManifest
 and full archive digest (`52b81bed6e898dd58910fa9f624df50ff6e0a1f8497c8402e533f42850c9f68f`),
 checks selected component digests, prepares six iBSS/iBEC variants, patches the
-XS DeviceTree, and emits the kernel payload above. It writes to a new directory
+XS DeviceTree, and emits the kernel payload above. It also stages the D321AP
+ANE/AOP/AVE/GFX/ISP/SIO/WCH firmware, D321 audio codec, haptic assets and
+multitouch firmware, trust cache, SEP and restore logo from
+that manifest. Apple's RestoreLogo source uses the `logo` type; the manifest
+SHA-384 matches only after the reviewed `img4 -T rlgo` conversion, which the
+builder checks explicitly. It writes to a new directory
 and cannot call the XR erase or boot runners.
 
 ```sh
@@ -59,3 +64,14 @@ python3 prepare_xs_boot.py --output work/xs-22H390-offline --check
 `stage.json` contains the exact component and output hashes and marks the stage
 `bootable: false`. A fresh XS AP ticket, ticketed firmware images, restore
 ramdisk, XS userland payloads, and hardware validation remain open work.
+
+## Legacy-iOS-Kit comparison
+
+The [hxhlb A12/A13 module](https://github.com/hxhlb/Legacy-iOS-Kit/blob/main/resources/modules/a12a13.sh)
+maps `iPhone11,2` to D321, `iphone11aop`, `g11p`, `adc-petra-d3x`, and the
+D321 audio/haptic/multitouch files. These names were checked against this
+22H390 D321AP BuildManifest before staging. Its tethered restore path limits
+the target to iOS 14.0 beta 4–16.6.1 for A12, so its restore procedure does
+not establish an iOS 18.7.12 boot path. The older
+[Pingzi610 fork](https://github.com/Pingzi610/Legacy-iOS-Kit) documents only
+limited A7–A11 64-bit support and has no XS/iOS 18 recipe.

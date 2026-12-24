@@ -37,6 +37,18 @@ EXPECTED_PATHS = {
     "KernelCache": "kernelcache.release.iphone11",
     "DeviceTree": "Firmware/all_flash/DeviceTree.d321ap.im4p",
     "SEP": "Firmware/all_flash/sep-firmware.d321.RELEASE.im4p",
+    "RestoreLogo": "Firmware/all_flash/applelogo@3x~iphone.im4p",
+    "ANE": "Firmware/ane/h11_ane_fw_quin.im4p",
+    "AOP": "Firmware/AOP/aopfw-iphone11aop.RELEASE.im4p",
+    "AVE": "Firmware/ave/AppleAVE2FW_H11.im4p",
+    "GFX": "Firmware/agx/armfw_g11p.im4p",
+    "ISP": "Firmware/isp_bni/adc-petra-d3x.im4p",
+    "RestoreTrustCache": "Firmware/094-32147-046.dmg.trustcache",
+    "SIO": "Firmware/SmartIOFirmware_ASCv2.im4p",
+    "WCHFirmwareUpdater": "Firmware/WirelessPower/WirelessPower.iphone11.im4p",
+    "AudioCodecFirmware": "Firmware/D321_CallanFirmware.im4p",
+    "Ap,HapticAssets": "Firmware/D321_HapticAssets.im4p",
+    "Multitouch": "Firmware/D321_Multitouch.im4p",
 }
 STAGES = (
     ("iBSS", "restore"), ("iBEC", "ibec"),
@@ -55,6 +67,10 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def stock_name(name: str) -> str:
+    return f"{name}.stock.{'trustcache' if name == 'RestoreTrustCache' else 'im4p'}"
 
 
 def identity(manifest_bytes: bytes) -> dict:
@@ -97,11 +113,18 @@ def write_artifacts(ipsw: Path, img4: Path, stage: Path, serial: bool) -> dict:
         source_hashes = {}
         for name, path in EXPECTED_PATHS.items():
             data = archive.read(path)
-            if hashlib.sha384(data).digest() != items[name]["Digest"]:
+            # Apple records the RestoreLogo digest with the rlgo Image4 type,
+            # while the shared IPSW file still carries the logo type.
+            if name != "RestoreLogo" and hashlib.sha384(data).digest() != items[name]["Digest"]:
                 raise RuntimeError(f"XS {name} does not match BuildManifest digest")
-            target = stage / f"{name}.stock.im4p"
+            target = stage / stock_name(name)
             target.write_bytes(data)
             source_hashes[name] = sha256(data)
+
+    normalized_logo = stage / "RestoreLogo.rlgo.im4p"
+    run_img4(img4, stage / stock_name("RestoreLogo"), normalized_logo, "-T", "rlgo")
+    if hashlib.sha384(normalized_logo.read_bytes()).digest() != items["RestoreLogo"]["Digest"]:
+        raise RuntimeError("XS RestoreLogo rlgo digest does not match BuildManifest")
 
     for name in ("iBSS", "iBEC"):
         raw = stage / f"{name}.raw"
@@ -194,6 +217,16 @@ def verify_stage(stage: Path) -> dict:
         if (path.stat().st_size != expected["bytes"]
                 or sha256(path.read_bytes()) != expected["sha256"]):
             raise RuntimeError(f"XS stage artifact changed: {name}")
+    items = identity((stage / "BuildManifest.plist").read_bytes())
+    if set(record.get("sourceComponents", {})) != set(EXPECTED_PATHS):
+        raise RuntimeError("XS stage source component inventory is incomplete")
+    for name in EXPECTED_PATHS:
+        source = (stage / stock_name(name)).read_bytes()
+        if ((name != "RestoreLogo" and hashlib.sha384(source).digest() != items[name]["Digest"])
+                or sha256(source) != record["sourceComponents"][name]):
+            raise RuntimeError(f"XS stage stock component digest mismatch: {name}")
+    if hashlib.sha384((stage / "RestoreLogo.rlgo.im4p").read_bytes()).digest() != items["RestoreLogo"]["Digest"]:
+        raise RuntimeError("XS stage normalized RestoreLogo digest mismatch")
     kernel_plan = json.loads(patch_kernel_xs.PLAN.read_text())
     for name, digest in (("BuildManifest.plist", MANIFEST_SHA256),
                          ("iBSS.raw", IBOOT_SHA256), ("iBEC.raw", IBOOT_SHA256),
