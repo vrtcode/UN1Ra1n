@@ -41,3 +41,21 @@ and normal modes. Their source hash is
 `b87bc04a5568b76cb43bf0d2de5455bd3d296814920bfd339473fbb9cd674f17`.
 The XS DeviceTree parsed and has the expected `/defaults/content-protect`
 property, but its modified form has not been booted.
+
+## Combined offline stage
+
+`prepare_xs_boot.py` reads the stock XS IPSW, checks its exact BuildManifest
+and full archive digest (`52b81bed6e898dd58910fa9f624df50ff6e0a1f8497c8402e533f42850c9f68f`),
+checks selected component digests, prepares six iBSS/iBEC variants, patches the
+XS DeviceTree, and emits the kernel payload above. It writes to a new directory
+and cannot call the XR erase or boot runners.
+
+```sh
+python3 prepare_xs_boot.py --ipsw /path/to/XS_18.7.12_22H390_Restore.ipsw \
+  --img4 /path/to/reviewed/img4 --output work/xs-22H390-offline
+python3 prepare_xs_boot.py --output work/xs-22H390-offline --check
+```
+
+`stage.json` contains the exact component and output hashes and marks the stage
+`bootable: false`. A fresh XS AP ticket, ticketed firmware images, restore
+ramdisk, XS userland payloads, and hardware validation remain open work.
