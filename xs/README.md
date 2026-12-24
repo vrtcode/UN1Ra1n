@@ -49,8 +49,8 @@ and full archive digest (`52b81bed6e898dd58910fa9f624df50ff6e0a1f8497c8402e533f4
 checks selected component digests, prepares six iBSS/iBEC variants, patches the
 XS DeviceTree, and emits the kernel payload above. It also stages the D321AP
 ANE/AOP/AVE/GFX/ISP/SIO/WCH firmware, D321 audio codec, haptic assets and
-multitouch firmware, trust cache, SEP and restore logo from
-that manifest. Apple's RestoreLogo source uses the `logo` type; the manifest
+multitouch firmware, trust cache, SEP and restore logo from that manifest,
+plus the stock RestoreRamDisk. Apple's RestoreLogo source uses the `logo` type; the manifest
 SHA-384 matches only after the reviewed `img4 -T rlgo` conversion, which the
 builder checks explicitly. It writes to a new directory
 and cannot call the XR erase or boot runners.
@@ -62,8 +62,16 @@ python3 prepare_xs_boot.py --output work/xs-22H390-offline --check
 ```
 
 `stage.json` contains the exact component and output hashes and marks the stage
-`bootable: false`. A fresh XS AP ticket, ticketed firmware images, restore
-ramdisk, XS userland payloads, and hardware validation remain open work.
+`bootable: false`. A fresh XS AP ticket, ticketed firmware images, patched
+restore ramdisk, XS userland payloads, and hardware validation remain open work.
+
+The stock XS and XR 22H390 BuildManifests select the same RestoreRamDisk path
+and SHA-384. Its extracted APFS image has SHA-256
+`bf03bfdb2a18d39e360606ff99b870a7346de91097470437e475613619107a3d`.
+Mounted read-only, its `restored_external` and `asr` binaries match the exact
+input hashes in `patch_ramdisk_bins.py`; the patcher's `--check` passed on
+both. This establishes reusable stock binary pre-images, not a patched or
+booted XS ramdisk.
 
 ## Legacy-iOS-Kit comparison
 

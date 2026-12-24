@@ -31,6 +31,7 @@ MANIFEST_SHA256 = "ce612e630dfa58c1049be9bcbeff3f1b43ec07e1a1b2bc053bf93c5daa2e4
 IPSW_SHA256 = "52b81bed6e898dd58910fa9f624df50ff6e0a1f8497c8402e533f42850c9f68f"
 IBOOT_SHA256 = "b87bc04a5568b76cb43bf0d2de5455bd3d296814920bfd339473fbb9cd674f17"
 DEVICE_TREE_SHA256 = "134a0cf0cb16653b218c698dd3d8270222fe6850ef62d3b0c24474e647757efe"
+RESTORE_RAMDISK_SHA256 = "bf03bfdb2a18d39e360606ff99b870a7346de91097470437e475613619107a3d"
 EXPECTED_PATHS = {
     "iBSS": "Firmware/dfu/iBSS.d321.RELEASE.im4p",
     "iBEC": "Firmware/dfu/iBEC.d321.RELEASE.im4p",
@@ -49,6 +50,7 @@ EXPECTED_PATHS = {
     "AudioCodecFirmware": "Firmware/D321_CallanFirmware.im4p",
     "Ap,HapticAssets": "Firmware/D321_HapticAssets.im4p",
     "Multitouch": "Firmware/D321_Multitouch.im4p",
+    "RestoreRamDisk": "094-32147-046.dmg",
 }
 STAGES = (
     ("iBSS", "restore"), ("iBEC", "ibec"),
@@ -125,6 +127,11 @@ def write_artifacts(ipsw: Path, img4: Path, stage: Path, serial: bool) -> dict:
     run_img4(img4, stage / stock_name("RestoreLogo"), normalized_logo, "-T", "rlgo")
     if hashlib.sha384(normalized_logo.read_bytes()).digest() != items["RestoreLogo"]["Digest"]:
         raise RuntimeError("XS RestoreLogo rlgo digest does not match BuildManifest")
+
+    restore_ramdisk = stage / "RestoreRamDisk.raw.dmg"
+    run_img4(img4, stage / stock_name("RestoreRamDisk"), restore_ramdisk)
+    if sha256_file(restore_ramdisk) != RESTORE_RAMDISK_SHA256:
+        raise RuntimeError("XS RestoreRamDisk is not the pinned 22H390 APFS image")
 
     for name in ("iBSS", "iBEC"):
         raw = stage / f"{name}.raw"
@@ -231,6 +238,7 @@ def verify_stage(stage: Path) -> dict:
     for name, digest in (("BuildManifest.plist", MANIFEST_SHA256),
                          ("iBSS.raw", IBOOT_SHA256), ("iBEC.raw", IBOOT_SHA256),
                          ("DeviceTree.raw", DEVICE_TREE_SHA256),
+                         ("RestoreRamDisk.raw.dmg", RESTORE_RAMDISK_SHA256),
                          ("kernelcache.raw", kernel_plan["sourceKernelSHA256"]),
                          ("kernelcache.patched.raw", kernel_plan["patchedKernelSHA256"])):
         if sha256((stage / name).read_bytes()) != digest:
