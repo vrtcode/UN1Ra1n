@@ -73,6 +73,19 @@ input hashes in `patch_ramdisk_bins.py`; the patcher's `--check` passed on
 both. This establishes reusable stock binary pre-images, not a patched or
 booted XS ramdisk.
 
+`prepare_xs_restore_ramdisk.py` copies that pinned APFS image, mounts only the
+private copy writable on macOS, applies the reviewed two-binary patch plan with
+`ldid`, verifies the patched instructions, and repacks the Image4 payload. The
+result still has no AP ticket or device boot evidence.
+
+```sh
+python3 prepare_xs_restore_ramdisk.py --stage work/xs-22H390-offline \
+  --img4 /path/to/reviewed/img4 --ldid /path/to/ldid \
+  --output work/xs-22H390-restore-ramdisk
+python3 prepare_xs_restore_ramdisk.py \
+  --output work/xs-22H390-restore-ramdisk --check
+```
+
 ## Legacy-iOS-Kit comparison
 
 The [hxhlb A12/A13 module](https://github.com/hxhlb/Legacy-iOS-Kit/blob/main/resources/modules/a12a13.sh)
